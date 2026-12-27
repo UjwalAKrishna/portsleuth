@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import type { Runner, RunResult } from "../src/exec.ts";
+import type { Listener } from "../src/types.ts";
 
 export function fixture(name: string): string {
   return readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
@@ -27,5 +28,22 @@ export function fakeRunner(
       calls.push([name, ...args]);
       return answer(name, args);
     },
+  };
+}
+
+export function listener(fields: Partial<Listener> = {}): Listener {
+  return {
+    port: 8000,
+    address: "127.0.0.1",
+    pid: 4312,
+    name: "python",
+    command: "uvicorn app.main:app --reload",
+    cwd: "/home/dev/billing-api",
+    repo: "billing-api",
+    branch: "feat/webhooks",
+    docker: null,
+    uptimeSeconds: 86400,
+    memoryBytes: 73400320,
+    ...fields,
   };
 }
