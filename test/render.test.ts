@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { displayWidth } from "../src/format.ts";
 import {
   renderDetail,
+  renderJson,
   renderScreen,
   renderTable,
   type ScreenView,
@@ -120,4 +121,12 @@ test("renderScreen explains an empty list", () => {
     { width: 80, height: 10, color: false },
   );
   assert.ok(lines.includes("Nothing is listening on ports 3000-9999."));
+});
+
+test("renderJson wraps the listeners in a versioned report", () => {
+  assert.deepEqual(JSON.parse(renderJson(rows, "linux")), {
+    version: 1,
+    platform: "linux",
+    listeners: rows,
+  });
 });
