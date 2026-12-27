@@ -36,16 +36,13 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     environment: npm
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      # Publishing uses npm trusted publishing (OIDC), so no token is stored.
-      # If a trusted publisher is not configured on npmjs.com, the fallback is:
-      # add an NPM_TOKEN repository secret, set
-      # "registry-url: https://registry.npmjs.org" on setup-node below, and give
-      # the publish step "env: NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}".
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -56,7 +53,19 @@ jobs:
       - run: npm test
       - run: npm pack
       # npm only accepts provenance from a public source repository.
-      - run: npm publish ./portsleuth-*.tgz --provenance --access public
+      # The first release of a new package uses the NPM_TOKEN secret, because npm only lets
+      # you add a trusted publisher to a package that already exists. Once the trusted
+      # publisher is configured on npmjs.com, delete the secret and later releases use OIDC.
+      - name: Publish with token
+        if: env.HAS_NPM_TOKEN == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm config set //registry.npmjs.org/:_authToken "$NODE_AUTH_TOKEN"
+          npm publish ./portsleuth-*.tgz --provenance --access public
+      - name: Publish with trusted publishing
+        if: env.HAS_NPM_TOKEN != 'true'
+        run: npm publish ./portsleuth-*.tgz --provenance --access public
       - uses: actions/upload-artifact@v7
         with:
           name: package
