@@ -24,6 +24,8 @@ npx portsleuth
   <em>The demo is rendered by portsleuth from sample data. Select it for the MP4.</em>
 </p>
 
+Social preview image: [assets/og-preview.png](assets/og-preview.png)
+
 `lsof -i :8000` followed by `kill -9` is quick. Knowing what you are about to kill is the slow part: an API
 server from another repository, a Docker container, or a Vite process left running in the background.
 portsleuth puts that context next to each listening port and stops it with one key.
