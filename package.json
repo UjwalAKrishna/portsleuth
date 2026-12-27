@@ -45,5 +45,10 @@
     "url": "https://github.com/UjwalAKrishna/portsleuth/issues"
   },
   "license": "MIT",
-  "author": "Ujwal A Krishna"
+  "author": "Ujwal A Krishna",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
 }
