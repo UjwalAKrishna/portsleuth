@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import type { Runner } from "../src/exec.ts";
 import {
   collectWin32,
   inferCwd,
   type PathKind,
+  POWERSHELL_TIMEOUT_MS,
   parsePowerShell,
 } from "../src/platform/win32.ts";
 import { fakeRunner, fixture, result } from "./helpers.ts";
@@ -86,6 +88,23 @@ test("collectWin32 filters ports and retries once after a timeout", async () => 
     [5173],
   );
   assert.equal(attempts, 2);
+});
+
+test("collectWin32 gives PowerShell 10 seconds and reports a timeout", async () => {
+  const limits: number[] = [];
+  const hung: Runner = async (_file, _args, timeoutMs) => {
+    limits.push(timeoutMs);
+    return { ...result("", null), timedOut: true, timeoutMs };
+  };
+  await assert.rejects(
+    collectWin32(() => true, hung),
+    {
+      name: "CollectError",
+      message:
+        "could not list ports: PowerShell did not finish within 10 seconds",
+    },
+  );
+  assert.deepEqual(limits, [POWERSHELL_TIMEOUT_MS, POWERSHELL_TIMEOUT_MS]);
 });
 
 test("collectWin32 reports failures and invalid JSON", async () => {

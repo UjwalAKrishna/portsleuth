@@ -1,4 +1,4 @@
-import type { Runner } from "./exec.ts";
+import { COMMAND_TIMEOUT_MS, type Runner } from "./exec.ts";
 
 /** Parses `docker ps` name and ports columns into host TCP port to container name. */
 export function parseDockerPs(output: string): Map<number, string> {
@@ -19,10 +19,10 @@ export function parseDockerPs(output: string): Map<number, string> {
 
 /** Published container ports, or an empty map when Docker is absent or down. */
 export async function collectDocker(run: Runner): Promise<Map<number, string>> {
-  const result = await run("docker", [
-    "ps",
-    "--format",
-    "{{.Names}}\\t{{.Ports}}",
-  ]);
+  const result = await run(
+    "docker",
+    ["ps", "--format", "{{.Names}}\\t{{.Ports}}"],
+    COMMAND_TIMEOUT_MS,
+  );
   return result.code === 0 ? parseDockerPs(result.stdout) : new Map();
 }

@@ -1,4 +1,5 @@
 import {
+  COMMAND_TIMEOUT_MS,
   CollectError,
   failureReason,
   type Runner,
@@ -118,20 +119,24 @@ export async function collectDarwin(
   include: PortFilter,
   run: Runner,
 ): Promise<RawListener[]> {
-  const sockets = readLsofListeners(await run("lsof", LSOF_LISTEN_ARGS)).filter(
-    (socket) => include(socket.port),
-  );
+  const sockets = readLsofListeners(
+    await run("lsof", LSOF_LISTEN_ARGS, COMMAND_TIMEOUT_MS),
+  ).filter((socket) => include(socket.port));
   if (sockets.length === 0) return [];
 
   const pids = [...new Set(sockets.map((socket) => socket.pid))].join(",");
   const [ps, cwd] = await Promise.all([
     // BSD ps reads "-o pid=,etime=" as one column titled ",etime=", so each
     // headerless column needs its own -o.
-    run("ps", [
-      ...["-ww", "-o", "pid=", "-o", "etime=", "-o", "rss="],
-      ...["-o", "command=", "-p", pids],
-    ]),
-    run("lsof", ["-a", "-d", "cwd", "-Fn", "-p", pids]),
+    run(
+      "ps",
+      [
+        ...["-ww", "-o", "pid=", "-o", "etime=", "-o", "rss="],
+        ...["-o", "command=", "-p", pids],
+      ],
+      COMMAND_TIMEOUT_MS,
+    ),
+    run("lsof", ["-a", "-d", "cwd", "-Fn", "-p", pids], COMMAND_TIMEOUT_MS),
   ]);
   const processes = parsePs(ps.stdout);
   const cwds = parseLsofCwds(cwd.stdout);

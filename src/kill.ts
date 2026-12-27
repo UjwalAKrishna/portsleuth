@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { collect, type PortRange } from "./collect.ts";
-import { failureReason, run, system32 } from "./exec.ts";
+import { COMMAND_TIMEOUT_MS, failureReason, run, system32 } from "./exec.ts";
 import type { Listener } from "./types.ts";
 
 const EXIT_WAIT_MS = 3000;
@@ -35,13 +35,21 @@ export interface KillDeps {
 async function sendWindows(pid: number, force: boolean): Promise<Sent> {
   const taskkill = system32("taskkill.exe");
   if (!force) {
-    const polite = await run(taskkill, ["/PID", String(pid)]);
+    const polite = await run(
+      taskkill,
+      ["/PID", String(pid)],
+      COMMAND_TIMEOUT_MS,
+    );
     if (polite.code === 0) return { signal: "SIGTERM", error: null };
   }
   // Console processes have no window to close, so taskkill refuses to stop them
   // without /F. A graceful stop then ends that one process and not its children.
   const tree = force ? ["/T"] : [];
-  const forced = await run(taskkill, ["/F", ...tree, "/PID", String(pid)]);
+  const forced = await run(
+    taskkill,
+    ["/F", ...tree, "/PID", String(pid)],
+    COMMAND_TIMEOUT_MS,
+  );
   return {
     signal: "SIGKILL",
     error: forced.code === 0 ? null : failureReason("taskkill", forced),

@@ -32,6 +32,9 @@ $rows = $sockets | ForEach-Object {
 ConvertTo-Json -InputObject @($rows) -Compress
 `;
 
+/** A cold PowerShell start on a slow machine takes far longer than other tools. */
+export const POWERSHELL_TIMEOUT_MS = 10_000;
+
 const POWERSHELL_ARGS = [
   ...["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass"],
   ...["-Command", SCRIPT],
@@ -126,9 +129,10 @@ export async function collectWin32(
   run: Runner,
 ): Promise<RawListener[]> {
   const powershell = system32("WindowsPowerShell", "v1.0", "powershell.exe");
-  let result = await run(powershell, POWERSHELL_ARGS);
+  const query = () => run(powershell, POWERSHELL_ARGS, POWERSHELL_TIMEOUT_MS);
+  let result = await query();
   // The first PowerShell start after boot can exceed the timeout; the next is warm.
-  if (result.timedOut) result = await run(powershell, POWERSHELL_ARGS);
+  if (result.timedOut) result = await query();
   if (result.code !== 0) {
     throw new CollectError(
       `could not list ports: ${failureReason("PowerShell", result)}`,

@@ -1,6 +1,11 @@
 import { readFile, readlink } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { CollectError, failureReason, type Runner } from "../exec.ts";
+import {
+  COMMAND_TIMEOUT_MS,
+  CollectError,
+  failureReason,
+  type Runner,
+} from "../exec.ts";
 import { quotePosix } from "../format.ts";
 import type { PortFilter, RawListener } from "../types.ts";
 import {
@@ -86,9 +91,9 @@ export function parseRss(status: string): number | null {
 }
 
 async function listSockets(run: Runner): Promise<LinuxSocket[]> {
-  const ss = await run("ss", ["-ltnpH"]);
+  const ss = await run("ss", ["-ltnpH"], COMMAND_TIMEOUT_MS);
   if (ss.code === 0) return parseSs(ss.stdout);
-  const lsof = await run("lsof", LSOF_LISTEN_ARGS);
+  const lsof = await run("lsof", LSOF_LISTEN_ARGS, COMMAND_TIMEOUT_MS);
   if (lsof.missing) {
     throw new CollectError(
       `could not list ports: ${failureReason("ss", ss)} and ${failureReason("lsof", lsof)}`,
