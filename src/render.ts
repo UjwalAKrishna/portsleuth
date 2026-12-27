@@ -151,6 +151,11 @@ export function renderTable(
   return [margin + style(header, "bold", color), ...body];
 }
 
+/** Renders the report printed by `--json`. */
+export function renderJson(listeners: Listener[], platform: string): string {
+  return JSON.stringify({ version: 1, platform, listeners }, null, 2);
+}
+
 /** Renders every field of one listener in full, wrapping long values. */
 export function renderDetail(
   listener: Listener,

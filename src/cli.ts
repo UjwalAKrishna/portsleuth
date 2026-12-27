@@ -4,7 +4,7 @@ import { type Command, parseCommand, UsageError } from "./args.ts";
 import { collect } from "./collect.ts";
 import { sanitize } from "./format.ts";
 import { stopPort } from "./kill.ts";
-import { describeRange, renderTable } from "./render.ts";
+import { describeRange, renderJson, renderTable } from "./render.ts";
 import { runTui } from "./tui.ts";
 
 const EXIT_KILL_FAILED = 1;
@@ -42,8 +42,7 @@ async function list(
 ): Promise<number> {
   const listeners = await collect(command.range);
   if (command.json) {
-    const report = { version: 1, platform: process.platform, listeners };
-    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    process.stdout.write(`${renderJson(listeners, process.platform)}\n`);
     return 0;
   }
   if (listeners.length === 0) {
