@@ -33,7 +33,7 @@ npx portsleuth kill 8000     # graceful stop of whatever listens on 8000
 | :----------------------- | :---------------------------------------------------------------------------- |
 | `portsleuth`             | Interactive TUI. If stdout is not a TTY, behaves like `list`.                 |
 | `portsleuth list`        | Print the table once and exit.                                                |
-| `portsleuth kill <port>` | Send a graceful stop to the listener on that port. `--force` for a hard kill. |
+| `portsleuth kill <port>` | Gracefully stop every listener on that port. `--force` for a hard kill.       |
 
 | Flag                          | Meaning                                               |
 | :---------------------------- | :---------------------------------------------------- |
@@ -43,7 +43,14 @@ npx portsleuth kill 8000     # graceful stop of whatever listens on 8000
 | `--no-color`                  | Disable ANSI colour. Also honour `NO_COLOR`.          |
 | `-h, --help`, `-v, --version` | Usual meaning.                                        |
 
-Exit codes: `0` success, `1` kill target not found or kill failed, `2` usage or runtime error.
+Exit codes: `0` success, `1` kill target not found, or a stop refused or failed, `2` usage or runtime error.
+
+`--force` applies only to `kill`; `--range` and `--all` do not apply to it.
+
+Safety: the port is collected again before each signal; pid 0, pid 4 (the Windows System process) and
+portsleuth itself are never signalled; without `--force` (or `K`) a port published by a Docker container is
+refused with a `docker stop` suggestion. In the TUI, `k` and `K` act on the selected process only. On Windows
+a graceful stop that `taskkill` refuses, as for console processes, is forced and reported as `SIGKILL`.
 
 ### Data collected per listener
 
@@ -110,7 +117,8 @@ be restored on every exit path, including errors and signals.
   ]
 }
 ```
-Sorted by port. `kill --json` prints `{ "port": 8000, "pid": 4312, "signal": "SIGTERM", "ok": true }`.
+Sorted by port. `kill --json` prints one line per process:
+`{"port":8000,"pid":4312,"signal":"SIGTERM","ok":true}`.
 
 ## 5. Folder structure
 
@@ -145,6 +153,9 @@ Keep TUI state in a pure reducer (`state + key -> state + effect`) so key handli
 | npm             | `npx portsleuth` or `npm i -g portsleuth` | `release.yml` on `v*` tag, npm trusted publishing (OIDC) with provenance |
 | GitHub Releases | changelog                                 | `release.yml` creates the release with generated notes                   |
 
+Provenance requires the repository to be public. The first publish may need the token fallback described in
+`MARKETING/distribution-plan.md`.
+
 Homebrew tap and prebuilt binaries are roadmap items, not part of this release.
 `package.json`: name `portsleuth`, version `1.0.0`, `bin`, `files` (`dist`, `README.md`, `LICENSE`), `engines`,
 `os` not restricted, `repository`, `homepage` `https://portsleuth.pages.dev`, `bugs`, 12-15 search keywords.
@@ -155,8 +166,9 @@ Homebrew tap and prebuilt binaries are roadmap items, not part of this release.
 - `website/` is plain HTML, CSS and vanilla JS. No framework, no build step, no external fonts or scripts.
 - `wrangler.toml` at repo root with `pages_build_output_dir = "website"`; `website/_headers` for cache and security headers.
 - Deploy: `npx wrangler pages deploy website --project-name portsleuth`.
-- Interactive demo: an in-page simulated TUI driven by the real `render.ts` output captured into
-  `website/demo-data.json` from a fixture listener set; arrow keys and `k` work on the page.
+- Interactive demo: an in-page replay of frames that the real `render.ts` produced from sample listeners
+  (`website/demo-data.json`), and a key simulator where arrow keys, `Enter`, `k`, `K` and `r` work. The
+  simulator draws with copies of the compiled `render.js` and `format.js`.
 
 ## 9. Demo media
 
