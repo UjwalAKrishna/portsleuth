@@ -7,6 +7,7 @@ import {
   parseRss,
   parseSs,
   parseUptime,
+  processName,
 } from "../src/platform/linux.ts";
 import { fakeRunner, fixture, missing, result } from "./helpers.ts";
 
@@ -15,6 +16,7 @@ const procRoot = fileURLToPath(new URL("./fixtures/proc", import.meta.url));
 test("parseSs reads owners, IPv6 addresses and unowned sockets", () => {
   assert.deepEqual(parseSs(fixture("ss-ltnpH.txt")), [
     { port: 3000, address: "*", pid: 21873, name: "node" },
+    { port: 4322, address: "*", pid: 2328, name: "MainThread" },
     { port: 53, address: "127.0.0.53%lo", pid: null, name: null },
     { port: 8000, address: "127.0.0.1", pid: 4312, name: "uvicorn" },
     { port: 8080, address: "0.0.0.0", pid: 902, name: "nginx" },
@@ -31,6 +33,15 @@ test("parseSs tolerates single-space columns and blank lines", () => {
     parseSs('\nLISTEN 0 5 [::1]:631 [::]:* users:(("cupsd",pid=8,fd=1))\n'),
     [{ port: 631, address: "::1", pid: 8, name: "cupsd" }],
   );
+});
+
+test("processName replaces Node's thread names with the executable", () => {
+  const exe = "/opt/node/24.24.0/bin/node";
+  assert.equal(processName("MainThread", exe), "node");
+  assert.equal(processName("node-MainThread", `${exe} (deleted)`), "node");
+  assert.equal(processName("uvicorn", "/usr/bin/python3.12"), "uvicorn");
+  assert.equal(processName("MainThread", null), "MainThread");
+  assert.equal(processName(null, exe), null);
 });
 
 test("parseCmdline quotes only arguments that need it", () => {

@@ -38,6 +38,7 @@ test("list --all --json reports a real listener with its pid", async (t) => {
     (candidate: { port: number }) => candidate.port === port,
   );
   assert.equal(row?.pid, process.pid);
+  assert.match(row.name, /^node/);
   assert.equal(row.address, "127.0.0.1");
   assert.ok(row.memoryBytes > 0);
   assert.ok(row.uptimeSeconds >= 0);

@@ -1,5 +1,5 @@
 import { readFile, readlink } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { CollectError, failureReason, type Runner } from "../exec.ts";
 import { quotePosix } from "../format.ts";
 import type { PortFilter, RawListener } from "../types.ts";
@@ -43,6 +43,19 @@ export function parseSs(output: string): LinuxSocket[] {
     }
   }
   return sockets;
+}
+
+/**
+ * ss and lsof report the main thread's name, which Node.js 24 and later set to
+ * "MainThread" or "node-MainThread". The executable names the process then.
+ */
+export function processName(
+  name: string | null,
+  exe: string | null,
+): string | null {
+  if (exe === null || !/(^|-)MainThread$/.test(name ?? "")) return name;
+  // The kernel marks an executable that was replaced after the process started.
+  return basename(exe.replace(/ \(deleted\)$/, ""));
 }
 
 /** Turns the NUL-separated /proc/<pid>/cmdline into a runnable command line. */
@@ -104,17 +117,19 @@ export async function collectLinux(
   return Promise.all(
     sockets.map(async (socket) => {
       const dir = join(procRoot, String(socket.pid));
-      const [cmdline, cwd, stat, status] =
+      const [cmdline, cwd, exe, stat, status] =
         socket.pid === null
-          ? [null, null, null, null]
+          ? [null, null, null, null, null]
           : await Promise.all([
               orNull(readFile(join(dir, "cmdline"), "utf8")),
               orNull(readlink(join(dir, "cwd"))),
+              orNull(readlink(join(dir, "exe"))),
               orNull(readFile(join(dir, "stat"), "utf8")),
               orNull(readFile(join(dir, "status"), "utf8")),
             ]);
       return {
         ...socket,
+        name: processName(socket.name, exe),
         command: cmdline === null ? null : parseCmdline(cmdline),
         cwd,
         uptimeSeconds:
