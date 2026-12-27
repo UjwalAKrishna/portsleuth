@@ -6,12 +6,15 @@ import {
   formatUptime,
   sanitize,
   truncate,
+  wrap,
 } from "./format.ts";
 import type { Listener } from "./types.ts";
 
 export interface TableOptions {
   width: number;
   color: boolean;
+  /** Index of the highlighted row; omit for a table without a marker column. */
+  selected?: number;
 }
 
 interface Column {
@@ -24,6 +27,11 @@ interface Column {
 
 const GAP = 2;
 const MIN_COMMAND_WIDTH = 16;
+const MARKER_WIDTH = 2;
+const LABEL_WIDTH = 12;
+const MAX_STATUS_LINES = 3;
+const KEY_HELP =
+  "up/down select  k stop  K force kill  r copy restart  enter details  q quit";
 
 export function describeRange(range: PortRange | null): string {
   return range === null ? "all ports" : `ports ${range.from}-${range.to}`;
@@ -59,9 +67,9 @@ const COLUMNS: Column[] = [
 
 const SQUEEZABLE = new Set(["PROCESS", "REPO@BRANCH", "DOCKER"]);
 
-const STYLES = { bold: 1, dim: 2, cyan: 36, green: 32, yellow: 33 };
+const STYLES = { bold: 1, dim: 2, inverse: 7, yellow: 33, cyan: 36 };
 
-export function style(
+function style(
   text: string,
   name: keyof typeof STYLES,
   color: boolean,
@@ -117,20 +125,116 @@ function layout(cells: string[], widths: number[], width: number): string[] {
 /** Renders a header line followed by one line per listener. */
 export function renderTable(
   listeners: Listener[],
-  { width, color }: TableOptions,
+  options: TableOptions,
 ): string[] {
+  const { color, selected } = options;
+  const hasMarker = selected !== undefined;
+  const width = Math.max(0, options.width - (hasMarker ? MARKER_WIDTH : 0));
   const rows = listeners.map((listener) =>
     COLUMNS.map((column) => sanitize(column.value(listener))),
   );
   const widths = columnWidths(rows, width);
   const titles = COLUMNS.map((column) => column.title);
   const header = layout(titles, widths, width).join("").trimEnd();
-  const body = rows.map((row) => {
+  const margin = hasMarker ? " ".repeat(MARKER_WIDTH) : "";
+  const body = rows.map((row, rowIndex) => {
     const cells = layout(row, widths, width);
-    return cells
+    if (rowIndex === selected) {
+      return style(`> ${fit(cells.join(""), width)}`, "inverse", color);
+    }
+    const line = cells
       .map((cell, index) => (index === 0 ? style(cell, "cyan", color) : cell))
       .join("")
       .trimEnd();
+    return margin + line;
   });
-  return [style(header, "bold", color), ...body];
+  return [margin + style(header, "bold", color), ...body];
+}
+
+/** Renders every field of one listener in full, wrapping long values. */
+export function renderDetail(
+  listener: Listener,
+  { width, color }: Pick<TableOptions, "width" | "color">,
+): string[] {
+  const fields: [string, string | number | null][] = [
+    ["Port", listener.port],
+    ["Address", listener.address],
+    ["PID", listener.pid],
+    ["Process", listener.name],
+    ["Repository", listener.repo],
+    ["Branch", listener.branch],
+    ["Container", listener.docker],
+    ["Uptime", formatUptime(listener.uptimeSeconds)],
+    ["Memory", formatMemory(listener.memoryBytes)],
+    ["Directory", listener.cwd],
+    ["Command", listener.command],
+  ];
+  const labelWidth = Math.min(LABEL_WIDTH, Math.max(0, width - 2));
+  return fields.flatMap(([label, value]) => {
+    const text = sanitize(String(value ?? "-"));
+    return wrap(text, width - labelWidth).map((line, index) => {
+      const name = fit(index === 0 ? label : "", labelWidth);
+      return style(name, "dim", color) + line;
+    });
+  });
+}
+
+export interface ScreenView {
+  listeners: Listener[];
+  selected: number;
+  range: PortRange | null;
+  /** False until the first collection finishes. */
+  loaded: boolean;
+  detail: boolean;
+  status: string;
+  /** A question waiting for y or n, shown in place of the status. */
+  prompt: string | null;
+}
+
+export interface ScreenSize {
+  width: number;
+  height: number;
+  color: boolean;
+}
+
+/** Renders a full frame of exactly `height` lines, none wider than `width`. */
+export function renderScreen(view: ScreenView, size: ScreenSize): string[] {
+  const { width, height, color } = size;
+  const { listeners, selected, prompt } = view;
+
+  const count = view.loaded ? `${listeners.length} listening` : "loading";
+  const title = `portsleuth  ${describeRange(view.range)}  ${count}`;
+  const top = [style(truncate(title, width), "bold", color)];
+  const message = wrap(sanitize(prompt ?? view.status), width)
+    .slice(0, MAX_STATUS_LINES)
+    .map((line) => (prompt ? style(line, "yellow", color) : line));
+  const footer = [...message, style(truncate(KEY_HELP, width), "dim", color)];
+
+  const body: string[] = [];
+  const room = Math.max(0, height - top.length - footer.length);
+  const current = listeners[selected];
+  if (current) {
+    const [header = "", ...rows] = renderTable(listeners, {
+      width,
+      color,
+      selected,
+    });
+    // Keep the table header, one row and a blank line above the detail pane.
+    const detail = view.detail
+      ? ["", ...renderDetail(current, size)].slice(0, Math.max(0, room - 2))
+      : [];
+    const visible = Math.max(1, room - 1 - detail.length);
+    const start = Math.max(
+      0,
+      Math.min(selected - Math.floor(visible / 2), rows.length - visible),
+    );
+    body.push(header, ...rows.slice(start, start + visible), ...detail);
+  } else if (view.loaded) {
+    const empty = `Nothing is listening on ${describeRange(view.range)}.`;
+    body.push(truncate(empty, width));
+  }
+
+  const filled = body.slice(0, room);
+  while (filled.length < room) filled.push("");
+  return [...top, ...filled, ...footer].slice(0, height);
 }
