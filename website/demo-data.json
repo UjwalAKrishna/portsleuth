@@ -1,0 +1,178 @@
+{
+  "product": "portsleuth",
+  "tagline": "See what owns every local port before you kill it.",
+  "install": "npx portsleuth",
+  "url": "https://portsleuth.pages.dev",
+  "accent": "#a78bfa",
+  "note": "Rendered by portsleuth from sample data",
+  "timing": {
+    "titleMs": 2800,
+    "closingMs": 3500
+  },
+  "og": {
+    "command": "npx portsleuth list",
+    "text": "\u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n\u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15…\n\u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server…\n\u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_module…\n\u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-…\n\u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-…\n\u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main…\n\u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.s…"
+  },
+  "scenes": [
+    {
+      "title": "List local ports",
+      "caption": "Each port is listed with its process, repo and branch, Docker container, uptime and memory.",
+      "hold": 2500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "npx portsleuth"
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  loading\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 500
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n\u001b[7m> 3000  48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)    \u001b[0m\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 2200
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n\u001b[7m> 4000  47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js      \u001b[0m\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n\u001b[7m> 5173  48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\u001b[0m\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n\u001b[7m> 5432  2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\u001b[0m\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n\u001b[7m> 6379  2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\u001b[0m\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n\u001b[7m> 8000  49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\u001b[0m\n  \u001b[36m8080  \u001b[0m11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 450
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        }
+      ]
+    },
+    {
+      "title": "Inspect one listener",
+      "caption": "Enter shows the full command, directory, repo and branch of a server left running for six days.",
+      "hold": 1200,
+      "steps": [
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 700
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\u001b[2mPort        \u001b[0m8080\n\u001b[2mAddress     \u001b[0m0.0.0.0\n\u001b[2mPID         \u001b[0m11864\n\u001b[2mProcess     \u001b[0mpython\n\u001b[2mRepository  \u001b[0mlanding-page\n\u001b[2mBranch      \u001b[0mredesign\n\u001b[2mContainer   \u001b[0m-\n\u001b[2mUptime      \u001b[0m6d 3h\n\u001b[2mMemory      \u001b[0m19 MB\n\u001b[2mDirectory   \u001b[0m/home/dev/landing-page\n\u001b[2mCommand     \u001b[0mpython -m http.server 8080 --directory public\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 6000
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        }
+      ]
+    },
+    {
+      "title": "Stop it",
+      "caption": "Press k, confirm with y, and the port is free.",
+      "hold": 3500,
+      "steps": [
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 700
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\u001b[33mStop python (pid 11864) on port 8080? y/n\u001b[0m\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 2800
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\nStopping python (pid 11864) on port 8080...\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 700
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  7 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m8000  \u001b[0m49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\n\u001b[7m> 8080  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.server 80…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\nstopped python (pid 11864) on port 8080\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        },
+        {
+          "type": "pause",
+          "ms": 1300
+        },
+        {
+          "type": "frame",
+          "text": "\u001b[1mportsleuth  ports 3000-9999  6 listening\u001b[0m\n  \u001b[1mPORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND\u001b[0m\n  \u001b[36m3000  \u001b[0m48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15.5.4)\n  \u001b[36m4000  \u001b[0m47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server.js\n  \u001b[36m5173  \u001b[0m48544  node          storefront@main            -              52m     164 MB  node node_modules/.bin/v…\n  \u001b[36m5432  \u001b[0m2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-proxy -p…\n  \u001b[36m6379  \u001b[0m2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-proxy -p…\n\u001b[7m> 8000  49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main:app --r…\u001b[0m\n\n\n\n\n\n\n\n\n\n\n\n\n\nstopped python (pid 11864) on port 8080\n\u001b[2mup/down select  k stop  K force kill  r copy restart  enter details  q quit\u001b[0m"
+        }
+      ]
+    },
+    {
+      "title": "Use it in scripts",
+      "caption": "Add --json to get the same fields as structured data.",
+      "hold": 5500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "npx portsleuth --json --range 8000-8000"
+        },
+        {
+          "type": "output",
+          "text": "{\n  \"version\": 1,\n  \"platform\": \"linux\",\n  \"listeners\": [\n    {\n      \"port\": 8000,\n      \"address\": \"127.0.0.1\",\n      \"pid\": 49102,\n      \"name\": \"uvicorn\",\n      \"command\": \"uvicorn app.main:app --reload --port 8000\",\n      \"cwd\": \"/home/dev/billing-api\",\n      \"repo\": \"billing-api\",\n      \"branch\": \"feat/webhooks\",\n      \"docker\": null,\n      \"uptimeSeconds\": 1080,\n      \"memoryBytes\": 76546048\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

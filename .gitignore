@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# Cloudflare
+.wrangler/
+
+# Demo media tooling
+scripts/demo/node_modules/
+scripts/demo/out/
+*.webm
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo

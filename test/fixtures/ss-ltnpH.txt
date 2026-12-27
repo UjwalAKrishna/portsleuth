@@ -1,0 +1,8 @@
+LISTEN 0      511              *:3000        *:* users:(("node",pid=21873,fd=23))
+LISTEN 0      511              *:4322        *:* users:(("MainThread",pid=2328,fd=21))
+LISTEN 0      4096   127.0.0.53%lo:53  0.0.0.0:*                                  
+LISTEN 0      511      127.0.0.1:8000  0.0.0.0:* users:(("uvicorn",pid=4312,fd=3))
+LISTEN 0      511        0.0.0.0:8080  0.0.0.0:* users:(("nginx",pid=902,fd=6),("nginx",pid=901,fd=6))
+LISTEN 0      511           [::]:8080     [::]:* users:(("nginx",pid=902,fd=7),("nginx",pid=901,fd=7))
+LISTEN 0      4096       0.0.0.0:5432  0.0.0.0:*                                  
+LISTEN 0      511          [::1]:6010     [::]:* users:(("Web Content (x)",pid=7001,fd=9),("Web Content (x)",pid=7001,fd=10))

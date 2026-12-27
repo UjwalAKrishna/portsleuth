@@ -1,0 +1,93 @@
+[
+  {
+    "port": 3000,
+    "address": "::",
+    "pid": 48210,
+    "name": "next-server",
+    "command": "next-server (v15.5.4)",
+    "cwd": "/home/dev/admin-panel",
+    "repo": "admin-panel",
+    "branch": "develop",
+    "docker": null,
+    "uptimeSeconds": 8040,
+    "memoryBytes": 432013312
+  },
+  {
+    "port": 4000,
+    "address": "127.0.0.1",
+    "pid": 47733,
+    "name": "node",
+    "command": "node dist/server.js",
+    "cwd": "/home/dev/mail-worker",
+    "repo": "mail-worker",
+    "branch": "main",
+    "docker": null,
+    "uptimeSeconds": 13260,
+    "memoryBytes": 92274688
+  },
+  {
+    "port": 5173,
+    "address": "127.0.0.1",
+    "pid": 48544,
+    "name": "node",
+    "command": "node node_modules/.bin/vite",
+    "cwd": "/home/dev/storefront",
+    "repo": "storefront",
+    "branch": "main",
+    "docker": null,
+    "uptimeSeconds": 3120,
+    "memoryBytes": 171966464
+  },
+  {
+    "port": 5432,
+    "address": "0.0.0.0",
+    "pid": 2291,
+    "name": "docker-proxy",
+    "command": "/usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 5432 -container-ip 172.18.0.2 -container-port 5432",
+    "cwd": "/",
+    "repo": null,
+    "branch": null,
+    "docker": "billing-db",
+    "uptimeSeconds": 104400,
+    "memoryBytes": 4194304
+  },
+  {
+    "port": 6379,
+    "address": "0.0.0.0",
+    "pid": 2307,
+    "name": "docker-proxy",
+    "command": "/usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 6379 -container-ip 172.18.0.3 -container-port 6379",
+    "cwd": "/",
+    "repo": null,
+    "branch": null,
+    "docker": "billing-redis",
+    "uptimeSeconds": 104400,
+    "memoryBytes": 4194304
+  },
+  {
+    "port": 8000,
+    "address": "127.0.0.1",
+    "pid": 49102,
+    "name": "uvicorn",
+    "command": "uvicorn app.main:app --reload --port 8000",
+    "cwd": "/home/dev/billing-api",
+    "repo": "billing-api",
+    "branch": "feat/webhooks",
+    "docker": null,
+    "uptimeSeconds": 1080,
+    "memoryBytes": 76546048
+  },
+  {
+    "port": 8080,
+    "address": "0.0.0.0",
+    "pid": 11864,
+    "name": "python",
+    "command": "python -m http.server 8080 --directory public",
+    "cwd": "/home/dev/landing-page",
+    "repo": "landing-page",
+    "branch": "redesign",
+    "docker": null,
+    "uptimeSeconds": 529200,
+    "memoryBytes": 19922944
+  }
+]
