@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths-ignore: ["**/*.md", "MARKETING/**", "assets/**"]
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "MARKETING/**", "assets/**"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    # Kept small on purpose: macOS minutes are billed at ten times the Linux rate.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: ubuntu-latest, node: 26 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Smoke test against a live server
+        shell: bash
+        run: |
+          node -e 'require("node:http").createServer((q, r) => r.end("ok")).listen(4321, "127.0.0.1")' &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4321 >/dev/null
+
+          node dist/cli.js --all --json > smoke.json
+          node -e '
+            const { listeners } = JSON.parse(require("node:fs").readFileSync("smoke.json", "utf8"));
+            const row = listeners.find((entry) => entry.port === 4321);
+            console.log(row);
+            require("node:assert").ok(row, "port 4321 is not listed");
+            require("node:assert").ok(row.pid !== null, "pid is null");
+            require("node:assert").match(String(row.name), /^node/i);
+          '
+
+          node dist/cli.js kill 4321
+          node -e 'require("node:net").createServer().listen(4321, "127.0.0.1", function () { this.close(); })'
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm pack
+      - name: Install the tarball and run it
+        run: |
+          prefix="$RUNNER_TEMP/prefix"
+          npm install --global --prefix "$prefix" ./portsleuth-*.tgz
+          "$prefix/bin/portsleuth" --version
+          "$prefix/bin/portsleuth" list --json

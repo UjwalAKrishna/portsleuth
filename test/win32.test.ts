@@ -46,6 +46,12 @@ test("parsePowerShell accepts a single object, empty output and a BOM", () => {
   assert.deepEqual(parsePowerShell("null", NOW, kindOf), []);
 });
 
+test("parsePowerShell trims the command and keeps its inner spacing", () => {
+  const row = { port: 3000, command: " node  src/index.ts  " };
+  const [listener] = parsePowerShell(JSON.stringify(row), NOW, kindOf);
+  assert.equal(listener?.command, "node  src/index.ts");
+});
+
 test("inferCwd uses script and directory arguments but not the executable", () => {
   assert.equal(
     inferCwd("python C:/work/api/server.py", kindOf),

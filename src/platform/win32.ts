@@ -102,7 +102,7 @@ export function parsePowerShell(
   for (const row of rows as (Record<string, unknown> | null)[]) {
     const port = asNumber(row?.port);
     if (!row || port === null) continue;
-    const command = asString(row.command);
+    const command = asString(row.command)?.trim() ?? null;
     const startedAt = asNumber(row.startedAt);
     listeners.push({
       port,
