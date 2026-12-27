@@ -7,8 +7,8 @@
 <meta name="description" content="A zero-dependency terminal UI that lists listening ports with process, command, git repo and branch, Docker container, uptime and memory, then stops one with a key.">
 <link rel="canonical" href="https://portsleuth.pages.dev/">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fafafb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07060d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f6fc" media="(prefers-color-scheme: light)">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="portsleuth">
@@ -23,9 +23,9 @@
 <meta name="twitter:description" content="See what owns every local port before you kill it.">
 <meta name="twitter:image" content="https://portsleuth.pages.dev/og-preview.png">
 
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="terminal-player.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="terminal-player.css?v=2">
+<link rel="stylesheet" href="styles.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -44,55 +44,180 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-<script type="module" src="app.js"></script>
+<script type="module" src="effects.js?v=2"></script>
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header wrap">
-  <a class="brand" href="./"><img src="logo.svg" alt="portsleuth" width="149" height="32"></a>
-  <nav aria-label="Page">
-    <a href="#demo">Demo</a>
-    <a href="#keys">Keys</a>
-    <a href="#platforms">Platforms</a>
-    <a href="https://github.com/UjwalAKrishna/portsleuth">GitHub</a>
-  </nav>
+<div class="backdrop" aria-hidden="true">
+  <i class="glow glow-a"></i>
+  <i class="glow glow-b"></i>
+  <i class="glow glow-c"></i>
+  <i class="dots"></i>
+</div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><img src="logo.svg?v=2" alt="portsleuth" width="149" height="32"></a>
+    <nav aria-label="Page">
+      <a class="nav-extra" href="#features">Features</a>
+      <a href="#try">Try it</a>
+      <a href="#install">Install</a>
+      <a class="nav-extra" href="#faq">FAQ</a>
+      <a class="nav-github" href="https://github.com/UjwalAKrishna/portsleuth">GitHub</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <h1>portsleuth</h1>
-    <p class="lead">See what owns every local port, with its repo, branch and container, before you kill it.</p>
-    <div class="snippet install">
-      <pre><code id="install-cmd">npx portsleuth</code></pre>
-      <button type="button" class="copy" data-copy="install-cmd">Copy</button>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Terminal UI and CLI for local dev ports</p>
+    <h1 id="hero-title">Know what owns a port <span class="grad">before you kill it.</span></h1>
+    <p class="lead">portsleuth shows the process, git repo, branch and Docker container behind every local port, then stops it with one key.</p>
+    <div class="pill">
+      <div class="pill-inner">
+        <span class="pill-prompt" aria-hidden="true">$</span>
+        <code id="install-cmd">npx portsleuth</code>
+        <button type="button" class="copy" data-copy="install-cmd" aria-label="Copy the command npx portsleuth">Copy</button>
+      </div>
     </div>
-    <p class="meta">Node.js 22 or later. No runtime dependencies. MIT licence.</p>
     <p class="actions">
       <a class="button primary" href="https://github.com/UjwalAKrishna/portsleuth">View on GitHub</a>
-      <a class="button" href="#demo">Try the demo</a>
+      <a class="button" href="#try">Try the keys</a>
     </p>
+    <p class="meta">Node.js 22 or later. No runtime dependencies. MIT licence.</p>
+
+    <div class="stage">
+      <p class="note">Rendered by portsleuth from sample data</p>
+      <div id="replay">
+        <noscript><p>The replay needs JavaScript. The <a href="#video">demo video</a> shows the same scenes.</p></noscript>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap video" aria-labelledby="video-title">
-    <h2 id="video-title" class="visually-hidden">Demo video</h2>
-    <video controls muted playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080">
-      <source src="demo.mp4" type="video/mp4">
-      <a href="demo.mp4">Download the demo video (MP4)</a>
-    </video>
-    <p class="meta">A silent 43 second replay, rendered by portsleuth from sample data.</p>
-  </section>
-
-  <section class="wrap" id="demo" aria-labelledby="demo-title">
-    <h2 id="demo-title">Terminal replay</h2>
-    <p>Pick a scene, or press Play to watch them in order.</p>
-    <p class="note">Rendered by portsleuth from sample data</p>
-    <div id="replay">
-      <noscript><p>The replay needs JavaScript. The video above shows the same scenes.</p></noscript>
+  <section class="wrap problem" aria-labelledby="problem-title">
+    <div class="problem-copy">
+      <p class="kicker">The slow part</p>
+      <h2 id="problem-title">Freeing a port is quick. Knowing what you are about to kill is not.</h2>
+      <p><code>lsof -i :8000</code> followed by <code>kill -9</code> takes seconds. What sits on the port might be an API server from another repository, a Docker container, or a Vite process left running in the background.</p>
+      <p>portsleuth puts that context next to each listening port, so you decide with the facts in front of you.</p>
     </div>
 
-    <h3 id="try-title">Try the keys</h3>
-    <p>Click the terminal or tab to it, then use the arrow keys, <kbd>Enter</kbd>, <kbd>k</kbd>, <kbd>K</kbd> and <kbd>r</kbd>. The buttons do the same on touch screens. Nothing on your machine is read or stopped.</p>
+    <div class="board glass" id="board">
+      <div class="board-head">
+        <span class="board-title">Port board <span class="tag">sample data</span></span>
+        <button type="button" class="board-toggle" id="board-toggle" hidden>Pause</button>
+      </div>
+      <ul class="ports" aria-label="Sample ports and what holds them">
+        <li class="port is-busy"><span class="port-num">3000</span><span class="port-name">next-server</span><span class="port-repo">admin-panel</span><span class="port-branch">develop</span></li>
+        <li class="port"><span class="port-num">3001</span><span class="port-name">free</span></li>
+        <li class="port is-busy"><span class="port-num">4000</span><span class="port-name">node</span><span class="port-repo">mail-worker</span><span class="port-branch">main</span></li>
+        <li class="port"><span class="port-num">4200</span><span class="port-name">free</span></li>
+        <li class="port"><span class="port-num">5000</span><span class="port-name">free</span></li>
+        <li class="port is-busy"><span class="port-num">5173</span><span class="port-name">node</span><span class="port-repo">storefront</span><span class="port-branch">main</span></li>
+        <li class="port is-busy is-docker"><span class="port-num">5432</span><span class="port-name">docker-proxy</span><span class="port-repo">billing-db</span><span class="port-branch">container</span></li>
+        <li class="port is-busy is-docker"><span class="port-num">6379</span><span class="port-name">docker-proxy</span><span class="port-repo">billing-redis</span><span class="port-branch">container</span></li>
+        <li class="port is-busy" id="board-target"><span class="port-num">8000</span><span class="port-name">uvicorn</span><span class="port-repo">billing-api</span><span class="port-branch">feat/webhooks</span></li>
+        <li class="port is-busy"><span class="port-num">8080</span><span class="port-name">python</span><span class="port-repo">landing-page</span><span class="port-branch">redesign</span></li>
+        <li class="port"><span class="port-num">8888</span><span class="port-name">free</span></li>
+        <li class="port"><span class="port-num">9000</span><span class="port-name">free</span></li>
+      </ul>
+      <p class="board-status" id="board-status" aria-hidden="true">7 of these ports are in use</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="features" aria-labelledby="features-title">
+    <header class="section-head">
+      <p class="kicker">Features</p>
+      <h2 id="features-title">The context, next to the port</h2>
+    </header>
+    <ul class="bento">
+      <li class="card wide">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><circle cx="8" cy="25" r="3"/><circle cx="24" cy="11" r="3"/><path d="M8 10v12M24 14c0 6-8 5-15 9"/></svg>
+        <h3>Repo and branch for each process</h3>
+        <p>The git repository of the working directory and its checked out branch, or a short commit id when detached.</p>
+        <p class="mini" aria-hidden="true"><span class="chip">:8000</span><span class="mini-line"></span><span class="chip">billing-api</span><span class="mini-line"></span><span class="chip alt">feat/webhooks</span></p>
+      </li>
+      <li class="card">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l12-6 12 6v10l-12 6-12-6z"/><path d="M4 11l12 6 12-6M16 17v10"/></svg>
+        <h3>Docker containers</h3>
+        <p>Names the container that publishes a port. Without <code>--force</code> it refuses to signal it and suggests <code>docker stop</code>.</p>
+      </li>
+      <li class="card">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 4v11"/><path d="M9 8.5a11 11 0 1 0 14 0"/></svg>
+        <h3>Stop with one key</h3>
+        <p><kbd>k</kbd> stops gracefully, <kbd>K</kbd> force kills. Both ask <code>y/n</code> first.</p>
+      </li>
+      <li class="card">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14a10 10 0 1 0-2.5 8.5"/><path d="M27 6v8h-8"/></svg>
+        <h3>Restart command</h3>
+        <p><kbd>r</kbd> copies <code>cd &lt;dir&gt; &amp;&amp; &lt;command&gt;</code>, or shows it if copying fails.</p>
+      </li>
+      <li class="card">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8z"/><path d="M11.5 16l3 3 6-6"/></svg>
+        <h3>Checks before signalling</h3>
+        <p>Collects the port again and only signals a process that still listens on it. Refuses pid 0, pid 4 on Windows and itself.</p>
+      </li>
+      <li class="card wide">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5c-4 0-2 8-6 11 4 3 2 11 6 11M20 5c4 0 2 8 6 11-4 3-2 11-6 11"/></svg>
+        <h3>Made for scripts too</h3>
+        <p><code>portsleuth --json</code> prints one document sorted by port, unresolved fields as <code>null</code>. <code>kill &lt;port&gt;</code> stops every process on the port and returns a clear exit code.</p>
+      </li>
+      <li class="card last">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4L7 18h8l-1 10 11-14h-8z"/></svg>
+        <h3>Nothing extra to install</h3>
+        <p>Zero runtime dependencies, no daemon and no config file. Needs Node.js 22 or later.</p>
+      </li>
+      <li class="card full">
+        <h3>What each column tells you</h3>
+        <p>A field that cannot be resolved is shown as <code>-</code>. portsleuth does not guess.</p>
+        <dl class="columns">
+          <div><dt>PORT</dt><dd>The listening TCP port. The default range is 3000 to 9999.</dd></div>
+          <div><dt>PID</dt><dd>The process that will receive the signal.</dd></div>
+          <div><dt>PROCESS</dt><dd>The process name, such as node or python.</dd></div>
+          <div><dt>REPO@BRANCH</dt><dd>Git repository of the working directory and its branch.</dd></div>
+          <div><dt>DOCKER</dt><dd>The container that publishes this port.</dd></div>
+          <div><dt>UPTIME</dt><dd>How long it has been running, so a forgotten server stands out.</dd></div>
+          <div><dt>MEM</dt><dd>Resident memory of the process.</dd></div>
+          <div><dt>COMMAND</dt><dd>The command line. <kbd>Enter</kbd> shows it untruncated.</dd></div>
+        </dl>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="how-title">
+    <header class="section-head">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three steps, no setup</h2>
+    </header>
+    <ol class="steps">
+      <li>
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Run it</h3>
+        <p><code>npx portsleuth</code> opens an interactive list of ports 3000 to 9999, refreshed every 2 seconds. <code>list --all</code> prints every listening TCP port once.</p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Read the row</h3>
+        <p>Move with the arrow keys and check the repo, branch or container. Press <kbd>Enter</kbd> for the address, directory and full command.</p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Stop it</h3>
+        <p>Press <kbd>k</kbd> then <kbd>y</kbd>. From a script or prompt, <code>portsleuth kill 8000</code> does the same without the list.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="try" aria-labelledby="try-title">
+    <header class="section-head">
+      <p class="kicker">Simulator</p>
+      <h2 id="try-title">Try the keys</h2>
+      <p>Click the terminal or tab to it, then use the arrow keys, <kbd>Enter</kbd>, <kbd>k</kbd>, <kbd>K</kbd> and <kbd>r</kbd>. The buttons do the same on touch screens. Nothing on your machine is read or stopped.</p>
+    </header>
+    <noscript><p>The simulator needs JavaScript.</p></noscript>
     <div class="tp sim" id="sim" hidden>
       <div class="tp-window">
         <div class="tp-bar">
@@ -118,45 +243,148 @@
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="columns-title">
-    <h2 id="columns-title">What each column tells you</h2>
-    <p>A field that cannot be resolved is shown as <code>-</code>. portsleuth does not guess.</p>
-    <dl class="columns">
-      <div><dt>PORT</dt><dd>The listening TCP port. The default range is 3000 to 9999.</dd></div>
-      <div><dt>PID</dt><dd>The process that will receive the signal.</dd></div>
-      <div><dt>PROCESS</dt><dd>The process name, such as node or python.</dd></div>
-      <div><dt>REPO@BRANCH</dt><dd>The git repository of the working directory and its checked out branch, or a short commit id when detached.</dd></div>
-      <div><dt>DOCKER</dt><dd>The container that publishes this port, when Docker is running.</dd></div>
-      <div><dt>UPTIME</dt><dd>How long the process has been running, so a forgotten server stands out.</dd></div>
-      <div><dt>MEM</dt><dd>Resident memory of the process.</dd></div>
-      <div><dt>COMMAND</dt><dd>The command line. Press <kbd>Enter</kbd> to see it untruncated with the address and directory.</dd></div>
-    </dl>
+  <section class="wrap" aria-labelledby="output-title">
+    <header class="section-head">
+      <p class="kicker">Output</p>
+      <h2 id="output-title">Commands and what they print</h2>
+    </header>
+    <div class="outputs">
+      <figure class="code glass full">
+        <figcaption><code>npx portsleuth list</code><span class="tag">sample data</span></figcaption>
+        <pre tabindex="0" aria-label="Sample table output"><code><b>PORT  PID    PROCESS       REPO@BRANCH                DOCKER         UPTIME  MEM     COMMAND</b>
+<i>3000</i>  48210  next-server   admin-panel@develop        -              2h 14m  412 MB  next-server (v15…
+<i>4000</i>  47733  node          mail-worker@main           -              3h 41m  88 MB   node dist/server…
+<i>5173</i>  48544  node          storefront@main            -              52m     164 MB  node node_module…
+<i>5432</i>  2291   docker-proxy  -                          billing-db     1d 5h   4 MB    /usr/bin/docker-…
+<i>6379</i>  2307   docker-proxy  -                          billing-redis  1d 5h   4 MB    /usr/bin/docker-…
+<i>8000</i>  49102  uvicorn       billing-api@feat/webhooks  -              18m     73 MB   uvicorn app.main…
+<i>8080</i>  11864  python        landing-page@redesign      -              6d 3h   19 MB   python -m http.s…</code></pre>
+      </figure>
+      <figure class="code glass">
+        <figcaption><code>portsleuth --json</code></figcaption>
+        <pre tabindex="0" aria-label="Sample JSON output"><code>{
+  "version": 1,
+  "platform": "linux",
+  "listeners": [
+    {
+      "port": 8000,
+      "address": "127.0.0.1",
+      "pid": 4312,
+      "name": "python",
+      "command": "uvicorn app.main:app --reload",
+      "cwd": "/home/dev/billing-api",
+      "repo": "billing-api",
+      "branch": "feat/webhooks",
+      "docker": null,
+      "uptimeSeconds": 86400,
+      "memoryBytes": 73400320
+    }
+  ]
+}</code></pre>
+      </figure>
+      <div class="output-side">
+        <figure class="code glass">
+          <figcaption><code>portsleuth kill 8000 --json</code></figcaption>
+          <pre class="wraps" tabindex="0" aria-label="Sample kill output"><code>{"port":8000,"pid":4312,"signal":"SIGTERM","ok":true}</code></pre>
+        </figure>
+        <div class="code glass">
+          <div class="code-head"><span>Query with jq</span><button type="button" class="copy" data-copy="jq-cmd" aria-label="Copy the jq command">Copy</button></div>
+          <pre class="wraps"><code id="jq-cmd">npx portsleuth --json | jq '.listeners[] | {port, name, repo, branch}'</code></pre>
+        </div>
+        <p class="meta">Exit codes: <code>0</code> success. <code>1</code> nothing is listening on the port, or a stop was refused or failed. <code>2</code> usage error, or the ports could not be listed.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap" id="keys" aria-labelledby="keys-title">
-    <h2 id="keys-title">Key bindings</h2>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><kbd>Up</kbd> <kbd>Down</kbd></th><td>Move the selection</td></tr>
-          <tr><th scope="row"><kbd>k</kbd></th><td>Graceful stop, after a y/n confirmation</td></tr>
-          <tr><th scope="row"><kbd>K</kbd></th><td>Force kill, after a y/n confirmation</td></tr>
-          <tr><th scope="row"><kbd>r</kbd></th><td>Copy the restart command to the clipboard, or show it if no clipboard tool is found</td></tr>
-          <tr><th scope="row"><kbd>Enter</kbd></th><td>Show or hide the full details</td></tr>
-          <tr><th scope="row"><kbd>q</kbd> <kbd>Ctrl+C</kbd></th><td>Quit and restore the terminal</td></tr>
-        </tbody>
-      </table>
+  <section class="wrap" aria-labelledby="ref-title">
+    <header class="section-head">
+      <p class="kicker">Reference</p>
+      <h2 id="ref-title">Keys, commands and flags</h2>
+    </header>
+    <div class="refs">
+      <div class="table-scroll glass" tabindex="0" role="region" aria-label="Key bindings table">
+        <table>
+          <caption>Keys in the interactive list</caption>
+          <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><kbd>Up</kbd> <kbd>Down</kbd></th><td>Move the selection</td></tr>
+            <tr><th scope="row"><kbd>k</kbd></th><td>Graceful stop, after a y/n confirmation</td></tr>
+            <tr><th scope="row"><kbd>K</kbd></th><td>Force kill, after a y/n confirmation</td></tr>
+            <tr><th scope="row"><kbd>r</kbd></th><td>Copy the restart command, or show it if copying fails</td></tr>
+            <tr><th scope="row"><kbd>Enter</kbd></th><td>Show or hide the full details</td></tr>
+            <tr><th scope="row"><kbd>q</kbd> <kbd>Ctrl+C</kbd></th><td>Quit and restore the terminal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll glass" tabindex="0" role="region" aria-label="Commands and flags table">
+        <table>
+          <caption>Commands and flags</caption>
+          <thead><tr><th scope="col">Command or flag</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>portsleuth</code></th><td>Interactive list; behaves like <code>list</code> without a terminal</td></tr>
+            <tr><th scope="row"><code>list</code></th><td>Print the table once</td></tr>
+            <tr><th scope="row"><code>kill &lt;port&gt;</code></th><td>Gracefully stop every process on the port</td></tr>
+            <tr><th scope="row"><code>--range &lt;a-b&gt;</code></th><td>Port range for list, default 3000-9999</td></tr>
+            <tr><th scope="row"><code>--all</code></th><td>Every listening TCP port</td></tr>
+            <tr><th scope="row"><code>--json</code></th><td>JSON on stdout, for list and kill</td></tr>
+            <tr><th scope="row"><code>--force</code></th><td>Force kill</td></tr>
+            <tr><th scope="row"><code>--no-color</code></th><td>Disable colour; <code>NO_COLOR</code> also works</td></tr>
+            <tr><th scope="row"><code>-h</code>, <code>--help</code></th><td>Show help</td></tr>
+            <tr><th scope="row"><code>-v</code>, <code>--version</code></th><td>Show the version</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <p>The list refreshes every 2 seconds and keeps the selection on the same port.</p>
+  </section>
+
+  <section class="wrap" id="install" aria-labelledby="install-title">
+    <header class="section-head">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Run it once, or keep it</h2>
+      <p>Requires Node.js 22 or later. There are no runtime dependencies.</p>
+    </header>
+    <div class="tabs glass" id="tabs">
+      <div class="tab-panel" data-tab="npx">
+        <h3>npx</h3>
+        <p>Run it without installing.</p>
+        <div class="snippet">
+          <pre class="wraps"><code id="run-cmd">npx portsleuth</code></pre>
+          <button type="button" class="copy" data-copy="run-cmd" aria-label="Copy the npx command">Copy</button>
+        </div>
+      </div>
+      <div class="tab-panel" data-tab="Global">
+        <h3>Global</h3>
+        <p>Install it permanently, then run <code>portsleuth</code>.</p>
+        <div class="snippet">
+          <pre class="wraps"><code id="global-cmd">npm install --global portsleuth</code></pre>
+          <button type="button" class="copy" data-copy="global-cmd" aria-label="Copy the global install command">Copy</button>
+        </div>
+      </div>
+      <div class="tab-panel" data-tab="Project script">
+        <h3>Project script</h3>
+        <p>Free a port before <code>npm run dev</code>: install it as a dev dependency and add a <code>predev</code> script to <code>package.json</code>.</p>
+        <div class="snippet">
+          <pre class="wraps"><code id="dev-install">npm install --save-dev portsleuth</code></pre>
+          <button type="button" class="copy" data-copy="dev-install" aria-label="Copy the dev dependency install command">Copy</button>
+        </div>
+        <div class="snippet">
+          <pre class="wraps"><code id="predev">"predev": "portsleuth kill 3000 || node -e \"\""</code></pre>
+          <button type="button" class="copy" data-copy="predev" aria-label="Copy the predev script">Copy</button>
+        </div>
+        <p class="meta"><code>kill</code> exits with code 1 when nothing is listening, which would stop <code>npm run dev</code>. The part after <code>||</code> works in both sh and cmd. A refusal or failure still prints its message.</p>
+      </div>
+    </div>
   </section>
 
   <section class="wrap" id="platforms" aria-labelledby="platforms-title">
-    <h2 id="platforms-title">Platform support</h2>
-    <p>The three systems expose different things, so the table is not the same everywhere.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Platform support table">
+    <header class="section-head">
+      <p class="kicker">Platforms</p>
+      <h2 id="platforms-title">Linux, macOS and Windows</h2>
+      <p>The three systems expose different things, so the table is not the same everywhere.</p>
+    </header>
+    <div class="table-scroll glass" tabindex="0" role="region" aria-label="Platform support table">
       <table class="platforms">
-        <thead><tr><th scope="col"></th><th scope="col">Linux</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Linux</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
         <tbody>
           <tr><th scope="row">Source</th><td><code>ss</code>, or <code>lsof</code>; details from <code>/proc</code></td><td><code>lsof</code> and <code>ps</code></td><td>PowerShell (CIM)</td></tr>
           <tr><th scope="row">Command line</th><td>Yes</td><td>Yes, but <code>ps</code> drops argument quoting, so a copied restart command can be wrong for quoted arguments</td><td>Yes, when Windows exposes it; often empty for system processes</td></tr>
@@ -168,54 +396,82 @@
         </tbody>
       </table>
     </div>
-    <p>Linux, macOS and Windows run the tests and a live list and kill smoke test in CI. The interactive screen is tested through its state logic and rendered frames, not by driving a real terminal.</p>
+    <p class="meta">Linux, macOS and Windows run the tests and a live list and kill smoke test in CI. The interactive screen is tested through its state logic and rendered frames, not by driving a real terminal.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="scripts-title">
-    <h2 id="scripts-title">In scripts</h2>
-    <h3>Query with jq</h3>
-    <div class="snippet">
-      <pre><code id="jq-cmd">npx portsleuth --json | jq '.listeners[] | {port, name, repo, branch}'</code></pre>
-      <button type="button" class="copy" data-copy="jq-cmd">Copy</button>
+  <section class="wrap video" id="video" aria-labelledby="video-title">
+    <header class="section-head">
+      <p class="kicker">Demo</p>
+      <h2 id="video-title">Watch it run</h2>
+      <p>A silent 43 second replay, rendered by portsleuth from sample data.</p>
+    </header>
+    <div class="video-frame">
+      <video controls muted playsinline preload="metadata" poster="poster.jpg?v=2" width="1920" height="1080">
+        <source src="demo.mp4?v=2" type="video/mp4">
+        <a href="demo.mp4?v=2">Download the demo video (MP4)</a>
+      </video>
     </div>
-    <h3>Free a port before <code>npm run dev</code></h3>
-    <p>Install it as a dev dependency and add a <code>predev</code> script to <code>package.json</code>:</p>
-    <div class="snippet">
-      <pre><code id="dev-install">npm install --save-dev portsleuth</code></pre>
-      <button type="button" class="copy" data-copy="dev-install">Copy</button>
-    </div>
-    <div class="snippet">
-      <pre><code id="predev">"predev": "portsleuth kill 3000 || node -e \"\""</code></pre>
-      <button type="button" class="copy" data-copy="predev">Copy</button>
-    </div>
-    <p><code>kill</code> exits with code 1 when nothing is listening, which would stop <code>npm run dev</code>. The part after <code>||</code> ignores that and works in both sh and cmd. A refusal or failure still prints its message.</p>
-    <p>Exit codes: <code>0</code> success, <code>1</code> nothing to kill or the kill failed, <code>2</code> usage or runtime error. A container port is refused unless you pass <code>--force</code>; use <code>docker stop</code> instead.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="not-title">
-    <h2 id="not-title">What it is not</h2>
-    <ul>
-      <li>It only looks at this machine. There is no remote host support.</li>
-      <li>It lists TCP listeners only, not UDP or outgoing connections.</li>
-      <li>It is not a port scanner and does not touch the firewall.</li>
-      <li>It runs no daemon, keeps no config file and does not supervise processes.</li>
-    </ul>
+  <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+    <header class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">Questions</h2>
+    </header>
+    <details class="glass">
+      <summary>Why is REPO@BRANCH shown as a dash?</summary>
+      <p>The value could not be resolved. On Windows this is common: another process's working directory is not reported, so it is inferred only when the command line holds an absolute path.</p>
+    </details>
+    <details class="glass">
+      <summary>Can it stop a Docker container?</summary>
+      <p>It refuses a port published by a container unless you pass <code>--force</code> (or press <kbd>K</kbd>), and suggests <code>docker stop</code>. Forcing signals the process that forwards the port, not the container, so prefer <code>docker stop</code>.</p>
+    </details>
+    <details class="glass">
+      <summary>What happens if several processes listen on one port?</summary>
+      <p><code>portsleuth kill</code> stops all of them. In the interactive list, <kbd>k</kbd> and <kbd>K</kbd> act on the selected process only.</p>
+    </details>
+    <details class="glass">
+      <summary>Is it a port scanner?</summary>
+      <p>No. It looks at this machine only and lists TCP listeners only: no scanning, UDP, firewall rules, config file or daemon.</p>
+    </details>
+    <details class="glass">
+      <summary>Is it safe to print what other processes report?</summary>
+      <p>Commands are run without a shell, and control characters in process names and command lines are replaced before printing.</p>
+    </details>
+    <details class="glass">
+      <summary>Does the demo on this page touch my machine?</summary>
+      <p>No. The replay and the simulator draw sample listeners in your browser. Nothing is read or stopped.</p>
+    </details>
   </section>
 
-  <section class="wrap cta" aria-labelledby="cta-title">
-    <h2 id="cta-title">If it saves you a lookup, star it</h2>
-    <p>A star helps other developers find the project. Bug reports and pull requests are welcome.</p>
-    <p class="actions"><a class="button primary" href="https://github.com/UjwalAKrishna/portsleuth">Star on GitHub</a></p>
+  <section class="wrap" aria-labelledby="cta-title">
+    <div class="cta">
+      <div class="cta-inner">
+        <h2 id="cta-title">Find out what is on <span class="grad">:3000</span></h2>
+        <p>One command, no install. If it saves you a lookup, a star helps other developers find it.</p>
+        <div class="snippet cta-snippet">
+          <pre class="wraps"><code id="cta-cmd">npx portsleuth</code></pre>
+          <button type="button" class="copy" data-copy="cta-cmd" aria-label="Copy the command npx portsleuth">Copy</button>
+        </div>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/UjwalAKrishna/portsleuth">Star on GitHub</a>
+          <a class="button" href="https://www.npmjs.com/package/portsleuth">View on npm</a>
+        </p>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="site-footer wrap">
-  <p>portsleuth is released under the <a href="https://github.com/UjwalAKrishna/portsleuth/blob/main/LICENSE">MIT licence</a>.</p>
-  <p>
-    <a href="https://github.com/UjwalAKrishna/portsleuth">Source</a>
-    <a href="https://github.com/UjwalAKrishna/portsleuth/issues">Issues</a>
-    <a href="https://www.npmjs.com/package/portsleuth">npm</a>
-  </p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>portsleuth is released under the <a href="https://github.com/UjwalAKrishna/portsleuth/blob/main/LICENSE">MIT licence</a>.</p>
+    <p class="footer-links">
+      <a href="https://github.com/UjwalAKrishna/portsleuth">GitHub</a>
+      <a href="https://www.npmjs.com/package/portsleuth">npm</a>
+      <a href="https://github.com/UjwalAKrishna/portsleuth/issues">Issues</a>
+      <a href="https://github.com/UjwalAKrishna/portsleuth/blob/main/LICENSE">Licence</a>
+    </p>
+  </div>
 </footer>
 </body>
 </html>

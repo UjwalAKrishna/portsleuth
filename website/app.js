@@ -1,6 +1,6 @@
 // render.js and format.js are the product's compiled renderer, copied by scripts/demo/capture.mjs.
-import { renderScreen } from './render.js';
-import { createPlayer, parseAnsi, renderLine } from './terminal-player.js';
+import { renderScreen } from './render.js?v=2';
+import { createPlayer, parseAnsi, renderLine } from './terminal-player.js?v=2';
 
 const RANGE = { from: 3000, to: 9999 };
 const SCREEN = { width: 112, height: 23, color: true };
@@ -46,7 +46,7 @@ function setUpCopyButtons() {
 async function setUpReplay() {
   const host = document.getElementById('replay');
   try {
-    createPlayer(host, { data: await loadJson('demo-data.json'), autoplay: true });
+    createPlayer(host, { data: await loadJson('demo-data.json?v=2'), autoplay: true });
   } catch (error) {
     console.error(error);
     host.textContent = 'The replay could not be loaded. The video above shows the same scenes.';
@@ -57,7 +57,7 @@ const describe = ({ name, pid, port }) => `${name} (pid ${pid}) on port ${port}`
 
 /** A stand-in for the interactive list: real renderer, sample listeners, no processes. */
 async function setUpSimulator() {
-  const sample = await loadJson('listeners.json');
+  const sample = await loadJson('listeners.json?v=2');
   const root = document.getElementById('sim');
   const viewport = document.getElementById('sim-viewport');
   const screen = document.getElementById('sim-screen');
