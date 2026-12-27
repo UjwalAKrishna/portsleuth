@@ -3,7 +3,7 @@
  * key presses go through the real key decoder and reducer, and every screen comes from the
  * real renderer. Nothing on this machine is listed or stopped.
  */
-import { readFile } from 'node:fs/promises';
+import { copyFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseCommand } from '../../dist/args.js';
 import { stopListener } from '../../dist/kill.js';
@@ -133,3 +133,10 @@ const data = {
 };
 
 await writeDemoData(fileURLToPath(new URL('../../website/demo-data.json', import.meta.url)), data);
+
+// The website's key simulator draws with the same compiled renderer and sample listeners.
+const website = new URL('../../website/', import.meta.url);
+for (const source of ['../../dist/render.js', '../../dist/format.js', './listeners.json']) {
+  const name = source.slice(source.lastIndexOf('/') + 1);
+  await copyFile(new URL(source, import.meta.url), new URL(name, website));
+}
