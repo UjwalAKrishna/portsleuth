@@ -1,4 +1,4 @@
-import { displayWidth, fit, formatMemory, formatUptime, sanitize, truncate, wrap, } from "./format.js";
+import { displayWidth, fit, formatMemory, formatUptime, sanitize, truncate, wrap, } from "./format.js?v=2";
 const GAP = 2;
 const MIN_COMMAND_WIDTH = 16;
 const MARKER_WIDTH = 2;
