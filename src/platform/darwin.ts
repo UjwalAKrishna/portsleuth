@@ -109,7 +109,10 @@ export function readLsofListeners(result: RunResult): Socket[] {
   const sockets = parseLsofListeners(result.stdout);
   const nothingFound =
     result.code === 1 && !/^lsof: (?!WARNING)/m.test(result.stderr);
-  if (sockets.length > 0 || result.code === 0 || nothingFound) return sockets;
+  const complete =
+    !result.timedOut &&
+    (sockets.length > 0 || result.code === 0 || nothingFound);
+  if (complete) return sockets;
   throw new CollectError(
     `could not list ports: ${failureReason("lsof", result)}`,
   );
