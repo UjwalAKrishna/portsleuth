@@ -196,7 +196,7 @@ The site in `website/` is static and deploys to Cloudflare Pages with no build s
 
 ```sh
 npx wrangler login
-npx wrangler pages project create portsleuth --production-branch main
+npx wrangler pages project create portsleuth --production-branch main --force
 npx wrangler pages deploy website --project-name portsleuth --branch main
 ```
 

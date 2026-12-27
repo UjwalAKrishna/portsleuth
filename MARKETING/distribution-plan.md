@@ -28,7 +28,7 @@ gh repo edit UjwalAKrishna/portsleuth \
 ## Cloudflare Pages
 
 - [ ] `npx wrangler login`
-- [ ] `npx wrangler pages project create portsleuth --production-branch main`
+- [ ] `npx wrangler pages project create portsleuth --production-branch main --force`
 - [ ] `npx wrangler pages deploy website --project-name portsleuth --branch main`
 - [ ] Confirm the project received the name `portsleuth` and the URL `https://portsleuth.pages.dev`. If the URL
       differs, update the canonical URL, Open Graph tags, `robots.txt`, `sitemap.xml`, `package.json` and the README.
