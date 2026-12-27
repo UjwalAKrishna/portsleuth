@@ -1,0 +1,12 @@
+p501
+fcwd
+n/
+p2210
+fcwd
+n/Users/dev/web app
+p2380
+fcwd
+n/Users/dev/caf\xc3\xa9
+p2999
+fcwd
+n/proc/2999/cwd (readlink: Permission denied)
