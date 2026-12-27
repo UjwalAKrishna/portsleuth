@@ -1,0 +1,49 @@
+{
+  "name": "portsleuth",
+  "version": "1.0.0",
+  "description": "A terminal UI that shows which process owns each local dev port, with its repo, branch, Docker container and uptime, and stops it with one key.",
+  "type": "module",
+  "bin": {
+    "portsleuth": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "keywords": [
+    "port",
+    "ports",
+    "lsof",
+    "kill-port",
+    "process",
+    "process-manager",
+    "terminal",
+    "tui",
+    "cli",
+    "localhost",
+    "listening-ports",
+    "port-killer",
+    "developer-tools",
+    "dev-server"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UjwalAKrishna/portsleuth.git"
+  },
+  "homepage": "https://portsleuth.pages.dev",
+  "bugs": {
+    "url": "https://github.com/UjwalAKrishna/portsleuth/issues"
+  },
+  "license": "MIT",
+  "author": "Ujwal A Krishna"
+}
