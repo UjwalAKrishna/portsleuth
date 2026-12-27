@@ -5,6 +5,7 @@ import { collect } from "./collect.ts";
 import { sanitize } from "./format.ts";
 import { stopPort } from "./kill.ts";
 import { describeRange, renderTable } from "./render.ts";
+import { runTui } from "./tui.ts";
 
 const EXIT_KILL_FAILED = 1;
 const EXIT_ERROR = 2;
@@ -54,10 +55,19 @@ async function list(
   }
   const lines = renderTable(listeners, {
     width: process.stdout.columns || PIPED_WIDTH,
-    color: command.color && !process.env.NO_COLOR && process.stdout.isTTY,
+    color: useColor(command),
   });
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;
+}
+
+/** The interactive view needs a terminal on both ends. */
+function isInteractive(): boolean {
+  return process.stdin.isTTY === true && process.stdout.isTTY === true;
+}
+
+function useColor(command: { color: boolean }): boolean {
+  return command.color && !process.env.NO_COLOR && process.stdout.isTTY;
 }
 
 async function kill(
@@ -93,7 +103,13 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     case "kill":
       return kill(command);
-    default:
+    case "auto":
+      if (!isInteractive()) return list(command);
+      // Exit at once: a refresh may still be running in the background.
+      return process.exit(
+        await runTui({ range: command.range, color: useColor(command) }),
+      );
+    case "list":
       return list(command);
   }
 }

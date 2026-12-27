@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { displayWidth } from "../src/format.ts";
-import { renderTable } from "../src/render.ts";
+import {
+  renderDetail,
+  renderScreen,
+  renderTable,
+  type ScreenView,
+} from "../src/render.ts";
 import { listener } from "./helpers.ts";
 
 const rows = [
@@ -56,4 +61,63 @@ test("renderTable strips escape sequences and colours only when asked", () => {
   const colored = renderTable([evil], { width: 120, color: true });
   assert.ok(colored[1]?.startsWith("\x1b[36m8000"));
   assert.ok(!colored.join("").includes("\x1b[2J"));
+});
+
+const view: ScreenView = {
+  listeners: rows,
+  selected: 0,
+  range: { from: 3000, to: 9999 },
+  loaded: true,
+  detail: false,
+  status: "ready",
+  prompt: null,
+};
+
+test("renderDetail wraps long values instead of cutting them", () => {
+  const command = `node ${"x".repeat(100)}`;
+  const lines = renderDetail(listener({ command }), {
+    width: 50,
+    color: false,
+  });
+  assert.ok(lines.every((line) => displayWidth(line) <= 50));
+  assert.ok(lines.some((line) => /^Branch +feat\/webhooks$/.test(line)));
+  const start = lines.findIndex((line) => line.startsWith("Command"));
+  const text = lines.slice(start).map((line) => line.slice(12));
+  assert.equal(text.join(""), command);
+});
+
+test("renderScreen fills exactly the terminal at any size", () => {
+  const many = Array.from({ length: 40 }, (_, i) =>
+    listener({ port: 3000 + i }),
+  );
+  for (const detail of [false, true]) {
+    for (let height = 1; height <= 40; height++) {
+      for (const width of [2, 20, 79, 200]) {
+        const lines = renderScreen(
+          { ...view, listeners: many, selected: 39, detail },
+          { width, height, color: false },
+        );
+        assert.equal(lines.length, height);
+        for (const line of lines) assert.ok(displayWidth(line) <= width, line);
+        if (height >= 5 && width >= 20) {
+          assert.ok(lines.some((line) => line.startsWith("> 3039")));
+        }
+      }
+    }
+  }
+});
+
+test("renderScreen shows the prompt instead of the status", () => {
+  const size = { width: 100, height: 10, color: false };
+  assert.equal(renderScreen(view, size).at(-2), "ready");
+  const asking = renderScreen({ ...view, prompt: "Stop it? y/n" }, size);
+  assert.equal(asking.at(-2), "Stop it? y/n");
+});
+
+test("renderScreen explains an empty list", () => {
+  const lines = renderScreen(
+    { ...view, listeners: [] },
+    { width: 80, height: 10, color: false },
+  );
+  assert.ok(lines.includes("Nothing is listening on ports 3000-9999."));
 });
