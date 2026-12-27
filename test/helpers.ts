@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
-import type { Runner, RunResult } from "../src/exec.ts";
+import {
+  COMMAND_TIMEOUT_MS,
+  type Runner,
+  type RunResult,
+} from "../src/exec.ts";
 import type { Listener } from "../src/types.ts";
 
 export function fixture(name: string): string {
@@ -8,7 +12,14 @@ export function fixture(name: string): string {
 }
 
 export function result(stdout: string, code: number | null = 0): RunResult {
-  return { stdout, stderr: "", code, missing: false, timedOut: false };
+  return {
+    stdout,
+    stderr: "",
+    code,
+    missing: false,
+    timedOut: false,
+    timeoutMs: COMMAND_TIMEOUT_MS,
+  };
 }
 
 export const missing: RunResult = {

@@ -65,7 +65,9 @@ Any field that cannot be resolved is `null` and shown as `-`. Never guess.
   `gitdir:` file used by worktrees). Do not spawn `git`.
 - **Docker**: if `docker` is on PATH, run `docker ps --format "{{.Names}}\t{{.Ports}}"` once and map published
   host ports to container names. Skip silently if docker is absent or the daemon is down.
-  All external commands run with a 3 second timeout and never through a shell with interpolated input.
+  External commands run with a 3 second timeout, except the Windows PowerShell query, which has 10 seconds
+  and is retried once. None runs through a shell with interpolated input. A query that cannot list sockets
+  ends with a one-line message on stderr and exit code 2, never with an empty list.
 
 ### TUI
 

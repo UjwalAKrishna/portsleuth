@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { join } from "node:path";
 
+/** Limit for external commands; a call site may pass a longer one. */
 export const COMMAND_TIMEOUT_MS = 3000;
 
 export interface RunResult {
@@ -10,9 +11,15 @@ export interface RunResult {
   code: number | null;
   missing: boolean;
   timedOut: boolean;
+  /** The limit the command ran under. */
+  timeoutMs: number;
 }
 
-export type Runner = (file: string, args: string[]) => Promise<RunResult>;
+export type Runner = (
+  file: string,
+  args: string[],
+  timeoutMs: number,
+) => Promise<RunResult>;
 
 /** Thrown when no information about listening ports could be collected at all. */
 export class CollectError extends Error {
@@ -29,13 +36,13 @@ export function system32(...parts: string[]): string {
 }
 
 /** Runs a command without a shell. Never rejects: failures are described in the result. */
-export const run: Runner = (file, args) =>
+export const run: Runner = (file, args, timeoutMs) =>
   new Promise((resolve) => {
     const child = execFile(
       file,
       args,
       {
-        timeout: COMMAND_TIMEOUT_MS,
+        timeout: timeoutMs,
         maxBuffer: 32 * 1024 * 1024,
         windowsHide: true,
         encoding: "utf8",
@@ -44,7 +51,14 @@ export const run: Runner = (file, args) =>
       },
       (error, stdout, stderr) => {
         if (!error) {
-          resolve({ stdout, stderr, code: 0, missing: false, timedOut: false });
+          resolve({
+            stdout,
+            stderr,
+            code: 0,
+            missing: false,
+            timedOut: false,
+            timeoutMs,
+          });
           return;
         }
         resolve({
@@ -53,6 +67,7 @@ export const run: Runner = (file, args) =>
           code: typeof error.code === "number" ? error.code : null,
           missing: (error as NodeJS.ErrnoException).code === "ENOENT",
           timedOut: error.killed === true,
+          timeoutMs,
         });
       },
     );
@@ -64,7 +79,7 @@ export const run: Runner = (file, args) =>
 export function failureReason(file: string, result: RunResult): string {
   if (result.missing) return `${file} was not found`;
   if (result.timedOut)
-    return `${file} did not finish within ${COMMAND_TIMEOUT_MS / 1000} seconds`;
+    return `${file} did not finish within ${result.timeoutMs / 1000} seconds`;
   const firstLine = result.stderr.trim().split(/\r?\n/, 1)[0];
   return firstLine
     ? `${file} failed: ${firstLine}`

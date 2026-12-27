@@ -6,6 +6,7 @@ import {
   parseLsofCwds,
   parseLsofListeners,
   parsePs,
+  readLsofListeners,
 } from "../src/platform/darwin.ts";
 import { fakeRunner, fixture, result } from "./helpers.ts";
 
@@ -103,4 +104,12 @@ test("collectDarwin separates an empty result from a failure", async () => {
     collectDarwin(() => true, failed.run),
     /lsof failed: lsof: unacceptable/,
   );
+});
+
+test("readLsofListeners rejects the partial output of a timed out lsof", () => {
+  const partial = {
+    ...result(fixture("lsof-listen.txt"), null),
+    timedOut: true,
+  };
+  assert.throws(() => readLsofListeners(partial), /did not finish within 3/);
 });
